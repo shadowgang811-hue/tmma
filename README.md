@@ -4,6 +4,17 @@
 
 A mobile-first platform foundation for connecting market customers, traders and stores.
 
+## Install TMMA on a device
+
+TMMA is configured as a Progressive Web App (PWA):
+
+- The web app manifest defines its name, icon, theme and standalone display mode.
+- The TMMA SVG icon is used for the browser tab and supported install surfaces.
+- The service worker caches the app shell and provides a basic offline fallback after the first successful load.
+- The **Install TMMA** button uses the browser's native install prompt when available. On browsers without that prompt, it displays the relevant Add to Home Screen guidance.
+
+For installation, deploy the site over **HTTPS** (Cloudflare Pages provides HTTPS), open it in a supported browser, then choose **Install TMMA** or **Add to Home Screen**. On iPhone/iPad, open the site in Safari, tap Share, then Add to Home Screen.
+
 ## Current foundation
 
 - **Welcome page:** TMMA identity, African market photography and a concise platform introduction.
@@ -26,6 +37,9 @@ Those systems will be designed and implemented in later stages before the platfo
 
 - `index.html` — page structure and entry screens
 - `styles.css` — TMMA visual identity and responsive styling
-- `app.js` — client-side navigation interactions
+- `app.js` — client-side navigation and install interactions
+- `manifest.webmanifest` — install metadata and app icon declaration
+- `icons/tmma-icon.svg` — TMMA browser and app icon
+- `sw.js` — service worker for app-shell caching
 
 Technology development: **Shadow Web**.
