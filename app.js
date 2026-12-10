@@ -39,38 +39,6 @@ if (loginForm) {
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
 
-// Installable app support. The browser controls the native install prompt.
-let deferredInstallPrompt = null;
-const installButton = document.querySelector("[data-install]");
-const installHelp = document.querySelector("[data-install-help]");
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  installButton?.classList.add("is-available");
-});
-
-installButton?.addEventListener("click", async () => {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    installHelp.textContent = choice.outcome === "accepted"
-      ? "TMMA is being added to your device."
-      : "You can install TMMA whenever you're ready.";
-    deferredInstallPrompt = null;
-    installButton.classList.remove("is-available");
-    return;
-  }
-
-  installHelp.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
-    ? "To install: tap the Share button in Safari, then choose 'Add to Home Screen'."
-    : "To install: open your browser menu and choose 'Install TMMA' or 'Add to Home screen'.";
-});
-
-window.addEventListener("appinstalled", () => {
-  installHelp.textContent = "TMMA has been installed on this device.";
-  installButton?.classList.remove("is-available");
-});
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
