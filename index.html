@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TMMA">
-  <link rel="icon" type="image/svg+xml" href="icons/tmma-icon.svg">
-  <link rel="apple-touch-icon" href="icons/tmma-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/tmma-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/tmma-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/tmma-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="description" content="TMMA — Trader's Mobile Markets Association. A connected marketplace for traders, stores and customers.">
   <title>TMMA — Trader's Mobile Markets Association</title>
@@ -24,7 +25,6 @@
     <section class="hero" aria-label="TMMA welcome">
       <div class="photo-layer" aria-hidden="true"></div>
       <div class="shade-layer" aria-hidden="true"></div>
-
       <header class="topbar">
         <a class="brand" href="#" aria-label="TMMA home" data-home>
           <span class="brand-mark" aria-hidden="true">
@@ -39,7 +39,6 @@
         <div class="topbar-actions"><span class="top-note">Trade. Connect. Grow.</span><button class="install-btn" type="button" data-install><span aria-hidden="true">↓</span> Install TMMA</button></div>
       </header>
       <p class="install-help" data-install-help role="status" aria-live="polite"></p>
-
       <div class="hero-content">
         <div class="eyebrow"><span></span> A MARKET WITHOUT BOUNDARIES</div>
         <h1>Where markets<br><em>move together.</em></h1>
@@ -50,16 +49,13 @@
         </div>
         <div class="hero-foot"><span class="foot-line"></span><span>BUILT FOR THE WAY AFRICA TRADES</span></div>
       </div>
-
       <div class="location-tag"><span class="location-dot"></span> LOCAL MARKETS. BIGGER POSSIBILITIES.</div>
     </section>
-
     <section class="entry-panel" aria-live="polite">
       <div class="panel-top">
         <span class="panel-kicker">WELCOME TO TMMA</span>
         <span class="secure-mark"><span aria-hidden="true">✦</span> COMMUNITY COMMERCE</span>
       </div>
-
       <div class="view view-home is-active" data-view="home">
         <div class="panel-symbol" aria-hidden="true">T</div>
         <h2>Your market.<br>In your hands.</h2>
@@ -68,7 +64,6 @@
         <button class="text-action" type="button" data-show="login">Already a member? <strong>Log in</strong></button>
         <div class="panel-bottom"><span>TMMA</span><span>TRADING MADE CONNECTED</span></div>
       </div>
-
       <div class="view" data-view="create">
         <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
         <div class="step-label">GET STARTED <span>01 / 02</span></div>
@@ -77,34 +72,28 @@
         <div class="role-list">
           <button class="role-button" type="button" data-role="Customer">
             <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"/></svg></span>
-            <span class="role-text"><strong>Customer</strong><small>Discover markets and shop from stores</small></span>
-            <span class="role-arrow" aria-hidden="true">→</span>
+            <span class="role-text"><strong>Customer</strong><small>Discover markets and shop from stores</small></span><span class="role-arrow" aria-hidden="true">→</span>
           </button>
           <button class="role-button" type="button" data-role="Trader">
             <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 10 12 4l8.5 6v10h-17z"/><path d="M8 20v-6h8v6M3.5 10h17"/></svg></span>
-            <span class="role-text"><strong>Trader</strong><small>Sell products and join a registered store</small></span>
-            <span class="role-arrow" aria-hidden="true">→</span>
+            <span class="role-text"><strong>Trader</strong><small>Sell products and join a registered store</small></span><span class="role-arrow" aria-hidden="true">→</span>
           </button>
           <button class="role-button" type="button" data-role="Store">
             <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.5-5h-13zM5.5 10v10h13V10M9 20v-6h6v6"/></svg></span>
-            <span class="role-text"><strong>Store</strong><small>Register your business and manage your team</small></span>
-            <span class="role-arrow" aria-hidden="true">→</span>
+            <span class="role-text"><strong>Store</strong><small>Register your business and manage your team</small></span><span class="role-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <p class="selection-note" data-role-note aria-live="polite">Select an option to continue. Registration comes in the next setup stage.</p>
         <div class="panel-bottom"><span>TMMA</span><span>ONE COMMUNITY. MANY MARKETS.</span></div>
       </div>
-
       <div class="view" data-view="login">
         <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
         <div class="step-label">MEMBER ACCESS</div>
         <h2>Welcome<br>back.</h2>
         <p class="panel-copy">Sign in to continue to your TMMA account.</p>
         <form class="login-form" data-login-form>
-          <label for="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required>
+          <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
           <button class="btn btn-panel" type="submit">Continue <span aria-hidden="true">→</span></button>
           <p class="form-note" data-login-note aria-live="polite">Account sign-in will be connected when authentication is built.</p>
         </form>

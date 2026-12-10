@@ -12,7 +12,7 @@
   "theme_color": "#17251f",
   "categories": ["shopping", "business"],
   "icons": [
-    { "src": "icons/tmma-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/tmma-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "icons/tmma-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/tmma-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
   ]
 }
