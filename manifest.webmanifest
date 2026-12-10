@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "TMMA — Trader's Mobile Markets Association",
+  "short_name": "TMMA",
+  "description": "A connected marketplace for customers, traders and stores.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f4ee",
+  "theme_color": "#17251f",
+  "categories": ["shopping", "business"],
+  "icons": [
+    { "src": "icons/tmma-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/tmma-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
