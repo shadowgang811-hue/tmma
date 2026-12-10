@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="TMMA — Trader's Mobile Markets Association. A connected marketplace for traders, stores and customers.">
+  <title>TMMA — Trader's Mobile Markets Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-label="TMMA welcome">
+      <div class="photo-layer" aria-hidden="true"></div>
+      <div class="shade-layer" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TMMA home" data-home>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M5 18.5 24 7l19 11.5v3.8H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M9 22.5v15M17 22.5v15M25 22.5v15M33 22.5v15M41 22.5v15M5 39h38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M20 14.5h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>TMMA</strong><small>TRADERS' MOBILE MARKETS ASSOCIATION</small></span>
+        </a>
+        <span class="top-note">Trade. Connect. Grow.</span>
+      </header>
+
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> A MARKET WITHOUT BOUNDARIES</div>
+        <h1>Where markets<br><em>move together.</em></h1>
+        <p class="intro">One connected place for market traders, stores and the people they serve. Discover products, connect with sellers and grow through a stronger trading community.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-show="create">Create account <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-quiet" type="button" data-show="login">Log in</button>
+        </div>
+        <div class="hero-foot"><span class="foot-line"></span><span>BUILT FOR THE WAY AFRICA TRADES</span></div>
+      </div>
+
+      <div class="location-tag"><span class="location-dot"></span> LOCAL MARKETS. BIGGER POSSIBILITIES.</div>
+    </section>
+
+    <section class="entry-panel" aria-live="polite">
+      <div class="panel-top">
+        <span class="panel-kicker">WELCOME TO TMMA</span>
+        <span class="secure-mark"><span aria-hidden="true">✦</span> COMMUNITY COMMERCE</span>
+      </div>
+
+      <div class="view view-home is-active" data-view="home">
+        <div class="panel-symbol" aria-hidden="true">T</div>
+        <h2>Your market.<br>In your hands.</h2>
+        <p class="panel-copy">Join a growing network connecting customers, traders and stores across markets.</p>
+        <button class="btn btn-panel" type="button" data-show="create">Create account <span aria-hidden="true">→</span></button>
+        <button class="text-action" type="button" data-show="login">Already a member? <strong>Log in</strong></button>
+        <div class="panel-bottom"><span>TMMA</span><span>TRADING MADE CONNECTED</span></div>
+      </div>
+
+      <div class="view" data-view="create">
+        <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
+        <div class="step-label">GET STARTED <span>01 / 02</span></div>
+        <h2>How will you<br>use TMMA?</h2>
+        <p class="panel-copy">Choose the account type you want to set up. You can use more than one account on the same device.</p>
+        <div class="role-list">
+          <button class="role-button" type="button" data-role="Customer">
+            <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3"/></svg></span>
+            <span class="role-text"><strong>Customer</strong><small>Discover markets and shop from stores</small></span>
+            <span class="role-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="role-button" type="button" data-role="Trader">
+            <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 10 12 4l8.5 6v10h-17z"/><path d="M8 20v-6h8v6M3.5 10h17"/></svg></span>
+            <span class="role-text"><strong>Trader</strong><small>Sell products and join a registered store</small></span>
+            <span class="role-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="role-button" type="button" data-role="Store">
+            <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.5-5h-13zM5.5 10v10h13V10M9 20v-6h6v6"/></svg></span>
+            <span class="role-text"><strong>Store</strong><small>Register your business and manage your team</small></span>
+            <span class="role-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="selection-note" data-role-note aria-live="polite">Select an option to continue. Registration comes in the next setup stage.</p>
+        <div class="panel-bottom"><span>TMMA</span><span>ONE COMMUNITY. MANY MARKETS.</span></div>
+      </div>
+
+      <div class="view" data-view="login">
+        <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
+        <div class="step-label">MEMBER ACCESS</div>
+        <h2>Welcome<br>back.</h2>
+        <p class="panel-copy">Sign in to continue to your TMMA account.</p>
+        <form class="login-form" data-login-form>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="btn btn-panel" type="submit">Continue <span aria-hidden="true">→</span></button>
+          <p class="form-note" data-login-note aria-live="polite">Account sign-in will be connected when authentication is built.</p>
+        </form>
+        <button class="text-action login-switch" type="button" data-show="create">New to TMMA? <strong>Create an account</strong></button>
+        <div class="panel-bottom"><span>TMMA</span><span>YOUR MARKET, CONNECTED</span></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© <span data-year></span> TMMA</span><span>Trader's Mobile Markets Association</span><span>Technology by Shadow Web</span></footer>
+</body>
+</html>
