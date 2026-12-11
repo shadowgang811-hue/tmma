@@ -60,16 +60,10 @@ if (storeForm) {
     event.preventDefault();
     const data = new FormData(storeForm);
     const password = data.get("password");
-    const confirmation = data.get("confirmPassword");
     const note = document.querySelector("[data-store-note]");
     if (password.length < 8) {
       note.textContent = "Please use a password with at least 8 characters.";
       document.querySelector("#chair-password").focus();
-      return;
-    }
-    if (password !== confirmation) {
-      note.textContent = "The passwords do not match. Please check and try again.";
-      document.querySelector("#chair-confirm").focus();
       return;
     }
     const storeName = String(data.get("storeName")).trim();
