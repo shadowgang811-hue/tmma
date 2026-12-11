@@ -282,3 +282,8 @@ body.chair-dashboard-body>.site-footer{display:none}
  .dashboard-chair-copy>strong{font-size:15px}
 }
 @media(max-width:360px){.dashboard-store-cover{min-height:320px}.dashboard-cover-points span{letter-spacing:.5px}}
+
+
+/* WhatsApp-style circular chairperson profile photo */
+.dashboard-chair-photo{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:50%;border:4px solid #e9eee2;box-shadow:0 4px 16px #17251f24}
+@media(max-width:700px){.dashboard-chair-photo{width:76px;height:76px;flex-basis:76px}}

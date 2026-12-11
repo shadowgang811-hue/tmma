@@ -120,6 +120,12 @@
                 <input id="chair-name" name="chairName" autocomplete="name" placeholder="Enter full name" required maxlength="80">
                 <label for="chair-phone">Phone number</label>
                 <input id="chair-phone" name="chairPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
+                <label for="chair-gender">Gender</label>
+                <select id="chair-gender" name="chairGender" required>
+                  <option value="" selected disabled>Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
                 <label for="chair-email">Email address</label>
                 <input id="chair-email" name="chairEmail" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="120">
                 <label for="chair-password">Create password</label>
@@ -141,7 +147,7 @@
         <header class="dashboard-store-cover">
           <div class="dashboard-cover-shade"></div>
           <div class="dashboard-cover-content">
-            <div class="step-label">YOUR STORE · CHAIRPERSON WORKSPACE</div>
+            <div class="step-label" data-chair-title>MR CHAIRMAN</div>
             <h2 class="dashboard-store-name" data-dashboard-store>Your store</h2>
             <p class="dashboard-location" data-dashboard-location></p>
             <p class="dashboard-cover-message">Bringing traders together. Reaching more customers. Growing stronger through one connected market.</p>

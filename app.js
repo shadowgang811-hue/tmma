@@ -130,6 +130,8 @@ if (storeForm) {
     const storeName = String(data.get("storeName")).trim();
     const location = String(data.get("location")).trim();
     const chairName = String(data.get("chairName")).trim();
+    const chairGender = String(data.get("chairGender"));
+    document.querySelector("[data-chair-title]").textContent = chairGender === "female" ? "MRS CHAIRPERSON" : "MR CHAIRMAN";
     document.querySelector("[data-dashboard-store]").textContent = storeName;
     document.querySelector("[data-dashboard-location]").textContent = location;
     document.querySelector("[data-dashboard-chair]").textContent = chairName;
