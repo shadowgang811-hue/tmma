@@ -3,8 +3,11 @@ const views = [...document.querySelectorAll("[data-view]")];
 function showView(name) {
   views.forEach((view) => view.classList.toggle("is-active", view.dataset.view === name));
   const storeSetupActive = name === "store-create";
+  const chairDashboardActive = name === "chair-dashboard";
   document.body.classList.toggle("store-setup-body", storeSetupActive);
   document.querySelector(".app-shell")?.classList.toggle("store-setup-mode", storeSetupActive);
+  document.body.classList.toggle("chair-dashboard-body", chairDashboardActive);
+  document.querySelector(".app-shell")?.classList.toggle("chair-dashboard-mode", chairDashboardActive);
   document.querySelectorAll("[data-role]").forEach((button) => button.classList.remove("is-selected"));
   const note = document.querySelector("[data-role-note]");
   if (note) note.textContent = "Select an option to continue. Registration comes in the next setup stage.";
