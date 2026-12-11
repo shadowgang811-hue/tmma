@@ -1,27 +1,22 @@
-# TMMA
+# MTMM
 
-**TMMA — Trader's Mobile Markets Association**
+**MTMM — Mubuulo Traders Mobile Market**
 
 A mobile-first platform foundation for connecting market customers, traders and stores.
 
-## Install TMMA on a device
+## Installable website
 
-TMMA is configured as a Progressive Web App (PWA):
+MTMM is configured as a Progressive Web App (PWA). Its manifest defines the app name, icon, theme and standalone display mode. The service worker caches the app shell and provides a basic offline fallback after the first successful load.
 
-- The web app manifest defines its name, icon, theme and standalone display mode.
-- The TMMA SVG icon is used for the browser tab and supported install surfaces.
-- The service worker caches the app shell and provides a basic offline fallback after the first successful load.
-- The **Install TMMA** button uses the browser's native install prompt when available. On browsers without that prompt, it displays the relevant Add to Home Screen guidance.
-
-For installation, deploy the site over **HTTPS** (Cloudflare Pages provides HTTPS), open it in a supported browser, then choose **Install TMMA** or **Add to Home Screen**. On iPhone/iPad, open the site in Safari, tap Share, then Add to Home Screen.
+Installation is offered by the browser or device. The website itself does not display a custom install button or installation-success message. Use your browser's own Install or Add to Home Screen option when available.
 
 ## Current foundation
 
-- **Welcome page:** TMMA identity, African market photography and a concise platform introduction.
+- **Welcome page:** MTMM identity, African market photography and a concise platform introduction.
 - **Create account:** opens three account types — Customer, Trader and Store.
 - **Log in:** matching phone-number and password screen.
 - **Responsive design:** mobile-first layout with a desktop presentation.
-- **Lightweight interactions:** simple screen navigation and account-type selection; no heavy animation framework.
+- **Lightweight interactions:** simple screen navigation and account-type selection.
 
 ## Run locally
 
@@ -36,10 +31,10 @@ Those systems will be designed and implemented in later stages before the platfo
 ## Project structure
 
 - `index.html` — page structure and entry screens
-- `styles.css` — TMMA visual identity and responsive styling
-- `app.js` — client-side navigation and install interactions
+- `styles.css` — MTMM visual identity and responsive styling
+- `app.js` — client-side navigation
 - `manifest.webmanifest` — install metadata and app icon declaration
-- `icons/tmma-icon.svg` — TMMA browser and app icon
+- `icons/mtmm-icon.svg` and `icons/mtmm-192.png` — MTMM browser and app icons
 - `sw.js` — service worker for app-shell caching
 
 Technology development: **Shadow Web**.

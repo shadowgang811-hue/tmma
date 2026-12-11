@@ -1,18 +1,40 @@
 {
   "id": "./",
-  "name": "TMMA — Trader's Mobile Markets Association",
-  "short_name": "TMMA",
-  "description": "A connected marketplace for customers, traders and stores.",
+  "name": "MTMM — Mubuulo Traders Mobile Market",
+  "short_name": "MTMM",
+  "description": "A connected marketplace for customers, traders and stores in Mubuulo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#f6f4ee",
   "theme_color": "#17251f",
-  "categories": ["shopping", "business"],
+  "categories": [
+    "shopping",
+    "business"
+  ],
   "icons": [
-    { "src": "icons/tmma-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/tmma-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/mtmm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/mtmm-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/mtmm-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

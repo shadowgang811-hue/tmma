@@ -1,12 +1,12 @@
-const CACHE_NAME = "tmma-shell-v2";
+const CACHE_NAME = "mtmm-shell-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
-  "./icons/tmma-icon.svg",
-  "./icons/tmma-192.png"
+  "./icons/mtmm-icon.svg",
+  "./icons/mtmm-192.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -43,7 +43,7 @@ document.querySelector("[data-year]").textContent = new Date().getFullYear();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch((error) => {
-      console.error("TMMA offline support could not be registered:", error);
+      console.error("MTMM offline support could not be registered:", error);
     });
   });
 }
