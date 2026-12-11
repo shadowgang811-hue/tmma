@@ -86,31 +86,54 @@
         <div class="panel-bottom"><span>MTMM</span><span>ONE COMMUNITY. MANY MARKETS.</span></div>
       </div>
       <div class="view store-create-view" data-view="store-create">
-        <button class="back-action" type="button" data-show="create"><span aria-hidden="true">←</span> Back to account types</button>
-        <div class="step-label">STORE SETUP <span>01 / 02</span></div>
-        <h2>Start your<br>store account.</h2>
-        <p class="panel-copy">Register the store and create the chairperson account that will lead its committee and traders.</p>
-        <form class="store-form" data-store-form>
-          <div class="form-section-title"><span>01</span> STORE INFORMATION</div>
-          <label for="store-name">Store or group name</label>
-          <input id="store-name" name="storeName" autocomplete="organization" placeholder="e.g. Mubuulo Traders Store" required maxlength="80">
-          <label for="store-market">Market name</label>
-          <input id="store-market" name="market" placeholder="Which market does the store belong to?" required maxlength="80">
-          <label for="store-location">Market location</label>
-          <input id="store-location" name="location" placeholder="Town, district or trading area" required maxlength="100">
-          <div class="form-section-title chair-section"><span>02</span> CHAIRPERSON ACCOUNT</div>
-          <label for="chair-name">Chairperson's full name</label>
-          <input id="chair-name" name="chairName" autocomplete="name" placeholder="Full name" required maxlength="80">
-          <label for="chair-phone">Chairperson's phone number</label>
-          <input id="chair-phone" name="chairPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
-          <label for="chair-password">Create password</label>
-          <input id="chair-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
-          <label for="chair-confirm">Confirm password</label>
-          <input id="chair-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter password again" minlength="8" required>
-          <p class="form-note" data-store-note aria-live="polite">The chairperson will manage committee access and store membership.</p>
-          <button class="btn btn-panel" type="submit">Create store account <span aria-hidden="true">→</span></button>
-        </form>
-        <div class="panel-bottom"><span>MTMM</span><span>STORE LEADERSHIP SETUP</span></div>
+        <div class="store-setup-photo" aria-hidden="true"></div>
+        <div class="store-setup-shade" aria-hidden="true"></div>
+        <div class="store-setup-content">
+          <header class="store-setup-header">
+            <a class="brand store-setup-brand" href="#" data-home aria-label="MTMM home">
+              <span class="brand-mark" aria-hidden="true">M</span>
+              <span class="brand-copy"><strong>MTMM</strong><small>MUBUULO TRADERS MOBILE MARKET</small></span>
+            </a>
+            <span class="store-setup-tag">BUILD YOUR MARKET COMMUNITY</span>
+          </header>
+          <div class="store-setup-main">
+            <div class="store-setup-intro">
+              <div class="eyebrow"><span></span> YOUR MARKET. YOUR TEAM. YOUR FUTURE.</div>
+              <h2>Start your<br><em>store account.</em></h2>
+              <p>Set up your store and create the chairperson account that will lead its committee and traders.</p>
+            </div>
+            <form class="store-form store-setup-form" data-store-form>
+              <div class="wizard-progress"><span class="wizard-current" data-wizard-progress>01</span><span class="wizard-line"></span><span>02</span></div>
+              <section class="wizard-step is-current" data-wizard-step="1">
+                <div class="form-section-title"><span>01</span> STORE INFORMATION</div>
+                <label for="store-name">Store name</label>
+                <input id="store-name" name="storeName" autocomplete="organization" placeholder="Enter your store name" required maxlength="80">
+                <label for="store-location">Store location</label>
+                <input id="store-location" name="location" placeholder="Town, district or market area" required maxlength="100">
+                <button class="btn btn-panel wizard-next" type="button" data-store-next>Next <span aria-hidden="true">→</span></button>
+              </section>
+              <section class="wizard-step" data-wizard-step="2" hidden>
+                <div class="form-section-title"><span>02</span> CHAIRPERSON ACCOUNT</div>
+                <label for="chair-name">Chairperson's full name</label>
+                <input id="chair-name" name="chairName" autocomplete="name" placeholder="Enter full name" required maxlength="80">
+                <label for="chair-phone">Phone number</label>
+                <input id="chair-phone" name="chairPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
+                <label for="chair-email">Email address</label>
+                <input id="chair-email" name="chairEmail" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="120">
+                <label for="chair-password">Create password</label>
+                <input id="chair-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                <label for="chair-confirm">Confirm password</label>
+                <input id="chair-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter password again" minlength="8" required>
+                <p class="form-note" data-store-note aria-live="polite">Your chairperson account will manage this store's committee and traders.</p>
+                <div class="wizard-actions">
+                  <button class="btn btn-quiet wizard-back" type="button" data-store-back>Back</button>
+                  <button class="btn btn-panel" type="submit">Create store account <span aria-hidden="true">→</span></button>
+                </div>
+              </section>
+            </form>
+          </div>
+          <footer class="store-setup-footer"><span>MTMM · MUBUULO TRADERS MOBILE MARKET</span><span>TECHNOLOGY BY SHADOW WEB</span></footer>
+        </div>
       </div>
       <div class="view chair-dashboard-view" data-view="chair-dashboard">
         <div class="dashboard-heading">
