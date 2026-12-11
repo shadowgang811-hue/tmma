@@ -32,6 +32,29 @@ document.querySelectorAll("[data-role]").forEach((button) => {
 });
 
 const storeForm = document.querySelector("[data-store-form]");
+let storeWizardStep = 1;
+function setStoreWizardStep(step) {
+  storeWizardStep = step;
+  document.querySelectorAll("[data-wizard-step]").forEach((section) => {
+    const active = Number(section.dataset.wizardStep) === step;
+    section.hidden = !active;
+    section.classList.toggle("is-current", active);
+    section.querySelectorAll("input").forEach((input) => { input.required = active; });
+  });
+  const progress = document.querySelector("[data-wizard-progress]");
+  if (progress) progress.textContent = step === 1 ? "01" : "02";
+}
+const storeNext = document.querySelector("[data-store-next]");
+if (storeNext) storeNext.addEventListener("click", () => {
+  const name = document.querySelector("#store-name");
+  const location = document.querySelector("#store-location");
+  if (!name.reportValidity()) return;
+  if (!location.reportValidity()) return;
+  setStoreWizardStep(2);
+  document.querySelector("#chair-name").focus();
+});
+const storeBack = document.querySelector("[data-store-back]");
+if (storeBack) storeBack.addEventListener("click", () => setStoreWizardStep(1));
 if (storeForm) {
   storeForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -39,19 +62,23 @@ if (storeForm) {
     const password = data.get("password");
     const confirmation = data.get("confirmPassword");
     const note = document.querySelector("[data-store-note]");
+    if (password.length < 8) {
+      note.textContent = "Please use a password with at least 8 characters.";
+      document.querySelector("#chair-password").focus();
+      return;
+    }
     if (password !== confirmation) {
       note.textContent = "The passwords do not match. Please check and try again.";
       document.querySelector("#chair-confirm").focus();
       return;
     }
     const storeName = String(data.get("storeName")).trim();
-    const market = String(data.get("market")).trim();
     const location = String(data.get("location")).trim();
     const chairName = String(data.get("chairName")).trim();
     document.querySelector("[data-dashboard-store]").textContent = storeName;
-    document.querySelector("[data-dashboard-location]").textContent = market + " · " + location;
+    document.querySelector("[data-dashboard-location]").textContent = location;
     document.querySelector("[data-dashboard-chair]").textContent = chairName;
-    document.querySelector("[data-chair-initials]").textContent = chairName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+    document.querySelector("[data-chair-initials]").textContent = chairName.split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
     document.querySelector("[data-committee-count]").textContent = "0";
     document.querySelector("[data-trader-count]").textContent = "0";
     showView("chair-dashboard");
