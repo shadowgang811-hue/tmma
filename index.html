@@ -157,8 +157,11 @@
         <div class="dashboard-welcome"><span class="live-dot"></span><span>STORE DASHBOARD PREVIEW</span></div>
         <section class="dashboard-chair-card">
           <div class="dashboard-chair-copy"><span>STORE LEADERSHIP</span><strong data-dashboard-chair></strong><small>Chairperson</small></div>
-          <img class="dashboard-chair-photo" data-dashboard-chair-photo alt="Chairperson profile photo" hidden>
-          <span class="chair-avatar" data-chair-initials>CH</span>
+          <button type="button" class="chair-photo-trigger" data-chair-photo-trigger aria-label="Double-tap to change chairperson profile photo" title="Double-tap to change photo">
+            <img class="dashboard-chair-photo" data-dashboard-chair-photo alt="Chairperson profile photo" hidden>
+            <span class="chair-avatar" data-chair-initials>CH</span>
+            <span class="photo-edit-hint" aria-hidden="true">✎</span>
+          </button>
         </section>
         <div class="dashboard-stats">
           <div><strong data-committee-count>0</strong><span>Committee</span></div>
@@ -166,16 +169,28 @@
           <div><strong>—</strong><span>Activity</span></div>
         </div>
         <div class="dashboard-actions">
-          <button type="button" class="dashboard-action" data-dashboard-action="committee"><span>＋</span><strong>Add committee</strong></button>
+          <button type="button" class="dashboard-action" data-dashboard-action="committee"><span>＋</span><strong>Add committee</strong><b class="action-count" data-committee-action-count>0</b></button>
           <button type="button" class="dashboard-action" data-dashboard-action="trader"><span>＋</span><strong>Onboard trader</strong></button>
         </div>
         <div class="onboard-panel" data-onboard-panel hidden>
           <form data-onboard-form>
             <strong data-onboard-title>Add a member</strong>
+            <div class="committee-only" data-committee-fields>
+              <label for="member-position">Position / committee role</label>
+              <input id="member-position" name="memberPosition" placeholder="e.g. Secretary, Treasurer, Welfare" maxlength="60">
+            </div>
             <label for="member-name">Full name</label>
             <input id="member-name" name="memberName" placeholder="Member's full name" required maxlength="80">
             <label for="member-phone">Phone number</label>
             <input id="member-phone" name="memberPhone" type="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
+            <div class="committee-only member-photo-field" data-member-photo-field>
+              <label>Member photo</label>
+              <div class="photo-choice-row">
+                <label class="photo-choice" for="member-camera"><span>◎</span><strong>Capture now</strong><small>Use device camera</small><input id="member-camera" type="file" accept="image/*" capture="user"></label>
+                <label class="photo-choice" for="member-file"><span>↑</span><strong>Upload from files</strong><small>Choose a saved photo</small><input id="member-file" type="file" accept="image/*"></label>
+              </div>
+              <div class="member-photo-preview" data-member-photo-preview hidden><img alt="Committee member photo preview"><span data-member-photo-name></span></div>
+            </div>
             <div class="onboard-buttons"><button type="submit">Add to preview</button><button type="button" data-onboard-cancel>Cancel</button></div>
           </form>
         </div>
@@ -191,6 +206,18 @@
         </section>
         <div class="dashboard-preview-note">Preview only — account creation, messaging and live presence tracking will be connected to the secure backend in a later stage.</div>
         <button class="back-action dashboard-back" type="button" data-show="create">← Return to account types</button>
+        <div class="photo-options-backdrop" data-chair-photo-options hidden>
+          <div class="photo-options-card" role="dialog" aria-modal="true" aria-labelledby="chair-photo-options-title">
+            <button type="button" class="photo-options-close" data-photo-options-close aria-label="Close">×</button>
+            <span class="photo-options-kicker">PROFILE PHOTO</span>
+            <h3 id="chair-photo-options-title">Update your picture</h3>
+            <p>Choose how you would like to add your chairperson photo.</p>
+            <div class="photo-choice-row">
+              <label class="photo-choice" for="chair-camera"><span>◎</span><strong>Capture now</strong><small>Open your camera</small><input id="chair-camera" type="file" accept="image/*" capture="user"></label>
+              <label class="photo-choice" for="chair-file"><span>↑</span><strong>Upload from files</strong><small>Choose a saved photo</small><input id="chair-file" type="file" accept="image/*"></label>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="view" data-view="login">
         <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
