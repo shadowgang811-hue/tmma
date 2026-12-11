@@ -85,6 +85,61 @@
         <p class="selection-note" data-role-note aria-live="polite">Select an option to continue. Registration comes in the next setup stage.</p>
         <div class="panel-bottom"><span>MTMM</span><span>ONE COMMUNITY. MANY MARKETS.</span></div>
       </div>
+      <div class="view store-create-view" data-view="store-create">
+        <button class="back-action" type="button" data-show="create"><span aria-hidden="true">←</span> Back to account types</button>
+        <div class="step-label">STORE SETUP <span>01 / 02</span></div>
+        <h2>Start your<br>store account.</h2>
+        <p class="panel-copy">Register the store and create the chairperson account that will lead its committee and traders.</p>
+        <form class="store-form" data-store-form>
+          <div class="form-section-title"><span>01</span> STORE INFORMATION</div>
+          <label for="store-name">Store or group name</label>
+          <input id="store-name" name="storeName" autocomplete="organization" placeholder="e.g. Mubuulo Traders Store" required maxlength="80">
+          <label for="store-market">Market name</label>
+          <input id="store-market" name="market" placeholder="Which market does the store belong to?" required maxlength="80">
+          <label for="store-location">Market location</label>
+          <input id="store-location" name="location" placeholder="Town, district or trading area" required maxlength="100">
+          <div class="form-section-title chair-section"><span>02</span> CHAIRPERSON ACCOUNT</div>
+          <label for="chair-name">Chairperson's full name</label>
+          <input id="chair-name" name="chairName" autocomplete="name" placeholder="Full name" required maxlength="80">
+          <label for="chair-phone">Chairperson's phone number</label>
+          <input id="chair-phone" name="chairPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
+          <label for="chair-password">Create password</label>
+          <input id="chair-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+          <label for="chair-confirm">Confirm password</label>
+          <input id="chair-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter password again" minlength="8" required>
+          <p class="form-note" data-store-note aria-live="polite">The chairperson will manage committee access and store membership.</p>
+          <button class="btn btn-panel" type="submit">Create store account <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="panel-bottom"><span>MTMM</span><span>STORE LEADERSHIP SETUP</span></div>
+      </div>
+      <div class="view chair-dashboard-view" data-view="chair-dashboard">
+        <div class="dashboard-heading">
+          <div><div class="step-label">CHAIRPERSON WORKSPACE</div><h2 class="dashboard-store-name" data-dashboard-store>Your store</h2><p class="dashboard-location" data-dashboard-location></p></div>
+          <span class="chair-avatar" data-chair-initials>CH</span>
+        </div>
+        <div class="dashboard-welcome"><span class="live-dot"></span><span>STORE DASHBOARD PREVIEW</span></div>
+        <p class="dashboard-chair">Chairperson: <strong data-dashboard-chair></strong></p>
+        <div class="dashboard-stats">
+          <div><strong data-committee-count>0</strong><span>Committee</span></div>
+          <div><strong data-trader-count>0</strong><span>Traders</span></div>
+          <div><strong>—</strong><span>Presence</span></div>
+        </div>
+        <div class="dashboard-actions">
+          <button type="button" class="dashboard-action" data-dashboard-action="committee"><span>＋</span><strong>Add committee</strong></button>
+          <button type="button" class="dashboard-action" data-dashboard-action="trader"><span>＋</span><strong>Onboard trader</strong></button>
+        </div>
+        <section class="dashboard-section">
+          <div class="dashboard-section-head"><h3>Committee instructions</h3><span>CHAIRPERSON → COMMITTEE</span></div>
+          <form class="instruction-form" data-instruction-form><textarea name="instruction" rows="2" maxlength="400" placeholder="Write an instruction for your committee..." required></textarea><button type="submit">Send instruction →</button></form>
+          <p class="dashboard-empty" data-instruction-feed>No instructions sent yet.</p>
+        </section>
+        <section class="dashboard-section">
+          <div class="dashboard-section-head"><h3>Trader presence</h3><span>LIVE MONITORING</span></div>
+          <div class="presence-empty"><span class="presence-icon">◷</span><strong>No traders onboarded yet</strong><p>Once traders join this store, their attendance and presence will appear here.</p></div>
+        </section>
+        <div class="dashboard-preview-note">Preview only — account creation, messaging and live presence tracking will be connected to the secure backend in a later stage.</div>
+        <button class="back-action dashboard-back" type="button" data-show="create">← Return to account types</button>
+      </div>
       <div class="view" data-view="login">
         <button class="back-action" type="button" data-show="home"><span aria-hidden="true">←</span> Back</button>
         <div class="step-label">MEMBER ACCESS</div>

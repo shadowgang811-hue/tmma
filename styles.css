@@ -84,3 +84,52 @@ h2{font:800 clamp(34px,3.3vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px
 
 /* Safe-area refinements */
 @supports(padding:max(0px)){.topbar{padding-top:max(24px,env(safe-area-inset-top))}.site-footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+
+
+/* Store account setup and chairperson dashboard */
+.store-create-view{padding-top:28px!important}
+.store-create-view h2{font-size:36px}
+.store-create-view .panel-copy{margin-bottom:18px}
+.store-form{display:grid;gap:8px}
+.store-form label{font-size:10px;font-weight:700;color:#5e695f;margin-top:3px}
+.store-form input,.instruction-form textarea{width:100%;border:1px solid #dfe3da;border-radius:7px;background:#fff;padding:12px;color:var(--forest);outline:none;font-size:12px}
+.store-form input{height:44px}
+.store-form input:focus,.instruction-form textarea:focus{border-color:#82966d;box-shadow:0 0 0 3px #82966d20}
+.store-form input::placeholder,.instruction-form textarea::placeholder{color:#a4aaa2}
+.form-section-title{display:flex;align-items:center;gap:9px;margin:9px 0 3px;color:var(--forest);font:800 10px Manrope,sans-serif;letter-spacing:1px}
+.form-section-title span{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e8eddf;color:#52684d;font-size:9px}
+.chair-section{margin-top:15px}
+.store-form .btn-panel{margin-top:9px}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard-heading .step-label{margin-bottom:8px}
+.dashboard-heading h2{font-size:31px;overflow-wrap:anywhere;margin-bottom:5px}
+.dashboard-location{font-size:11px;color:#818980;margin:0}
+.chair-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#e5ebdc;color:#3e5942;font:800 13px Manrope,sans-serif}
+.dashboard-welcome{display:flex;align-items:center;gap:8px;margin-top:20px;padding:10px 12px;border-radius:7px;background:#edf1e7;color:#52684d;font-size:9px;font-weight:800;letter-spacing:1px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#a18a52}
+.dashboard-chair{font-size:11px;color:#7a8379;margin:12px 0 16px}
+.dashboard-chair strong{color:var(--forest)}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dashboard-stats div{padding:13px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;gap:5px}
+.dashboard-stats strong{font:800 22px Manrope,sans-serif;color:var(--forest)}
+.dashboard-stats span{font-size:9px;color:#7e877e}
+.dashboard-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}
+.dashboard-action{display:flex;align-items:center;gap:8px;padding:11px;border:1px solid #dfe4d8;border-radius:8px;background:#fff;color:var(--forest);font-size:10px;text-align:left}
+.dashboard-action span{font-size:20px;color:#617b54}
+.dashboard-section{border-top:1px solid var(--line);padding:15px 0}
+.dashboard-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dashboard-section-head h3{font:800 13px Manrope,sans-serif;color:var(--forest);margin:0}
+.dashboard-section-head span{font-size:7px;letter-spacing:.8px;color:#939b91;font-weight:800}
+.instruction-form{display:grid;gap:7px}
+.instruction-form textarea{resize:vertical;min-height:60px}
+.instruction-form button{justify-self:end;border:0;border-radius:6px;padding:9px 12px;background:var(--forest);color:#fff;font-size:10px;font-weight:700}
+.dashboard-empty{font-size:10px;color:#92998f;margin:10px 0 0}
+.instruction-preview{margin:10px 0 0;padding:10px;border-left:3px solid #91a47b;background:#f0f3e9;color:#52604f;font-size:11px;line-height:1.5}
+.presence-empty{display:grid;justify-items:center;text-align:center;padding:17px 12px;border:1px dashed #d9dfd4;border-radius:8px}
+.presence-icon{font-size:23px;color:#8b9b7c}
+.presence-empty strong{font:700 11px Manrope,sans-serif;color:#52604f;margin-top:6px}
+.presence-empty p{max-width:250px;font-size:9px;line-height:1.5;color:#8a9289;margin:6px 0 0}
+.dashboard-preview-note{padding:10px;border-radius:7px;background:#f1eee4;color:#81775f;font-size:9px;line-height:1.5}
+.dashboard-back{margin-top:16px}
+.chair-dashboard-view{padding-top:30px}
+@media(max-width:700px){.store-create-view{padding-top:20px!important}.store-create-view h2{font-size:34px}.chair-dashboard-view{padding-top:28px}.dashboard-heading h2{font-size:29px}}

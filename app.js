@@ -22,10 +22,69 @@ document.querySelectorAll("[data-role]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-role]").forEach((item) => item.classList.remove("is-selected"));
     button.classList.add("is-selected");
+    if (button.dataset.role === "Store") {
+      showView("store-create");
+      return;
+    }
     const note = document.querySelector("[data-role-note]");
-    note.textContent = button.dataset.role + " selected. The registration form for this account type is the next build stage.";
+    note.textContent = button.dataset.role + " selected. This account setup will be built after the Store foundation.";
   });
 });
+
+const storeForm = document.querySelector("[data-store-form]");
+if (storeForm) {
+  storeForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(storeForm);
+    const password = data.get("password");
+    const confirmation = data.get("confirmPassword");
+    const note = document.querySelector("[data-store-note]");
+    if (password !== confirmation) {
+      note.textContent = "The passwords do not match. Please check and try again.";
+      document.querySelector("#chair-confirm").focus();
+      return;
+    }
+    const storeName = String(data.get("storeName")).trim();
+    const market = String(data.get("market")).trim();
+    const location = String(data.get("location")).trim();
+    const chairName = String(data.get("chairName")).trim();
+    document.querySelector("[data-dashboard-store]").textContent = storeName;
+    document.querySelector("[data-dashboard-location]").textContent = market + " · " + location;
+    document.querySelector("[data-dashboard-chair]").textContent = chairName;
+    document.querySelector("[data-chair-initials]").textContent = chairName.split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+    document.querySelector("[data-committee-count]").textContent = "0";
+    document.querySelector("[data-trader-count]").textContent = "0";
+    showView("chair-dashboard");
+  });
+}
+
+document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.dashboardAction === "committee" ? "committee member" : "trader";
+    const message = action === "committee member"
+      ? "Committee member onboarding will be connected to verified member accounts."
+      : "Trader onboarding will be connected to verified member accounts.";
+    const note = document.querySelector(".dashboard-preview-note");
+    note.textContent = message + " This dashboard is currently a design preview.";
+  });
+});
+
+const instructionForm = document.querySelector("[data-instruction-form]");
+if (instructionForm) {
+  instructionForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const field = instructionForm.elements.instruction;
+    const value = field.value.trim();
+    if (!value) return;
+    const feed = document.querySelector("[data-instruction-feed]");
+    const item = document.createElement("p");
+    item.className = "instruction-preview";
+    item.textContent = value;
+    feed.replaceChildren(item);
+    field.value = "";
+    document.querySelector(".dashboard-preview-note").textContent = "Instruction preview only. It has not been delivered to committee members.";
+  });
+}
 
 const loginForm = document.querySelector("[data-login-form]");
 if (loginForm) {
