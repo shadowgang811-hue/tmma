@@ -200,3 +200,5 @@ body.store-setup-body{background:#101b15;overflow:hidden}
  .store-setup-footer{font-size:7px;letter-spacing:.6px}
 }
 @media(max-height:720px) and (min-width:761px){.store-setup-main{padding:20px 0;gap:40px}.store-setup-intro h2{font-size:56px}.store-setup-content{padding-top:18px}.store-setup-form{padding:20px}.wizard-step{gap:7px}}
+
+body.store-setup-body>.site-footer{display:none}
