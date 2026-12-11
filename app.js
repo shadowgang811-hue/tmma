@@ -78,7 +78,7 @@ if (storeForm) {
     document.querySelector("[data-dashboard-store]").textContent = storeName;
     document.querySelector("[data-dashboard-location]").textContent = location;
     document.querySelector("[data-dashboard-chair]").textContent = chairName;
-    document.querySelector("[data-chair-initials]").textContent = chairName.split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+    document.querySelector("[data-chair-initials]").textContent = chairName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
     document.querySelector("[data-committee-count]").textContent = "0";
     document.querySelector("[data-trader-count]").textContent = "0";
     showView("chair-dashboard");
