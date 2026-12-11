@@ -2,6 +2,9 @@ const views = [...document.querySelectorAll("[data-view]")];
 
 function showView(name) {
   views.forEach((view) => view.classList.toggle("is-active", view.dataset.view === name));
+  const storeSetupActive = name === "store-create";
+  document.body.classList.toggle("store-setup-body", storeSetupActive);
+  document.querySelector(".app-shell")?.classList.toggle("store-setup-mode", storeSetupActive);
   document.querySelectorAll("[data-role]").forEach((button) => button.classList.remove("is-selected"));
   const note = document.querySelector("[data-role-note]");
   if (note) note.textContent = "Select an option to continue. Registration comes in the next setup stage.";
@@ -23,6 +26,7 @@ document.querySelectorAll("[data-role]").forEach((button) => {
     document.querySelectorAll("[data-role]").forEach((item) => item.classList.remove("is-selected"));
     button.classList.add("is-selected");
     if (button.dataset.role === "Store") {
+      setStoreWizardStep(1);
       showView("store-create");
       return;
     }
@@ -44,14 +48,16 @@ function setStoreWizardStep(step) {
   const progress = document.querySelector("[data-wizard-progress]");
   if (progress) progress.textContent = step === 1 ? "01" : "02";
 }
+setStoreWizardStep(1);
 const storeNext = document.querySelector("[data-store-next]");
 if (storeNext) storeNext.addEventListener("click", () => {
   const name = document.querySelector("#store-name");
   const location = document.querySelector("#store-location");
+  if (!name || !location) return;
   if (!name.reportValidity()) return;
   if (!location.reportValidity()) return;
   setStoreWizardStep(2);
-  document.querySelector("#chair-name").focus();
+  document.querySelector("#chair-name")?.focus();
 });
 const storeBack = document.querySelector("[data-store-back]");
 if (storeBack) storeBack.addEventListener("click", () => setStoreWizardStep(1));
