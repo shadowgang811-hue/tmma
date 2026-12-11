@@ -40,6 +40,58 @@ document.querySelectorAll("[data-role]").forEach((button) => {
 
 const storeForm = document.querySelector("[data-store-form]");
 let storeWizardStep = 1;
+let storePhotoData = "";
+let chairPhotoData = "";
+
+async function prepareImage(file, maxDimension) {
+  if (!file || !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
+  if (typeof createImageBitmap !== "function") {
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Could not read that image."));
+      reader.readAsDataURL(file);
+    });
+  }
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", 0.82);
+}
+
+function bindPhotoUpload(inputSelector, previewSelector, nameSelector, maxDimension, onReady) {
+  const input = document.querySelector(inputSelector);
+  const preview = document.querySelector(previewSelector);
+  if (!input || !preview) return;
+  input.addEventListener("change", async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const imageData = await prepareImage(file, maxDimension);
+      preview.querySelector("img").src = imageData;
+      preview.hidden = false;
+      const name = document.querySelector(nameSelector);
+      if (name) name.textContent = file.name;
+      onReady(imageData);
+    } catch (error) {
+      input.value = "";
+      const note = document.querySelector("[data-store-note]");
+      if (note) note.textContent = error.message || "That image could not be uploaded. Please try another.";
+    }
+  });
+}
+
+bindPhotoUpload("#store-photo", "[data-store-photo-preview]", "[data-store-photo-name]", 1600, (image) => {
+  storePhotoData = image;
+  document.querySelector(".store-setup-photo").style.backgroundImage = `url("${image}")`;
+});
+bindPhotoUpload("#chair-photo", "[data-chair-photo-preview]", "[data-chair-photo-name]", 640, (image) => {
+  chairPhotoData = image;
+});
 function setStoreWizardStep(step) {
   storeWizardStep = step;
   document.querySelectorAll("[data-wizard-step]").forEach((section) => {
@@ -65,7 +117,7 @@ if (storeNext) storeNext.addEventListener("click", () => {
 const storeBack = document.querySelector("[data-store-back]");
 if (storeBack) storeBack.addEventListener("click", () => setStoreWizardStep(1));
 if (storeForm) {
-  storeForm.addEventListener("submit", (event) => {
+  storeForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(storeForm);
     const password = data.get("password");
@@ -82,6 +134,18 @@ if (storeForm) {
     document.querySelector("[data-dashboard-location]").textContent = location;
     document.querySelector("[data-dashboard-chair]").textContent = chairName;
     document.querySelector("[data-chair-initials]").textContent = chairName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+    const cover = document.querySelector(".dashboard-store-cover");
+    if (storePhotoData && cover) cover.style.backgroundImage = `linear-gradient(90deg,rgba(8,20,14,.82),rgba(8,20,14,.42)),url("${storePhotoData}")`;
+    const chairPhoto = document.querySelector("[data-dashboard-chair-photo]");
+    const chairInitials = document.querySelector("[data-chair-initials]");
+    if (chairPhotoData && chairPhoto) {
+      chairPhoto.src = chairPhotoData;
+      chairPhoto.hidden = false;
+      chairInitials.hidden = true;
+    } else if (chairPhoto) {
+      chairPhoto.hidden = true;
+      chairInitials.hidden = false;
+    }
     document.querySelector("[data-committee-count]").textContent = "0";
     document.querySelector("[data-trader-count]").textContent = "0";
     showView("chair-dashboard");

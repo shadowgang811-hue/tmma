@@ -110,6 +110,8 @@
                 <input id="store-name" name="storeName" autocomplete="organization" placeholder="Enter your store name" required maxlength="80">
                 <label for="store-location">Store location</label>
                 <input id="store-location" name="location" placeholder="Town, district or market area" required maxlength="100">
+                <label class="upload-control" for="store-photo"><span class="upload-icon">↑</span><span><strong>Upload store photo</strong><small>Use a clear photo of your store or market</small></span><input id="store-photo" name="storePhoto" type="file" accept="image/*"></label>
+                <div class="upload-preview" data-store-photo-preview hidden><img alt="Selected store photo preview"><span data-store-photo-name></span></div>
                 <button class="btn btn-panel wizard-next" type="button" data-store-next>Next <span aria-hidden="true">→</span></button>
               </section>
               <section class="wizard-step" data-wizard-step="2" hidden>
@@ -122,6 +124,8 @@
                 <input id="chair-email" name="chairEmail" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="120">
                 <label for="chair-password">Create password</label>
                 <input id="chair-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                <label class="upload-control" for="chair-photo"><span class="upload-icon">↑</span><span><strong>Upload chairperson picture</strong><small>Add a clear profile photo</small></span><input id="chair-photo" name="chairPhoto" type="file" accept="image/*"></label>
+                <div class="upload-preview upload-preview-person" data-chair-photo-preview hidden><img alt="Chairperson picture preview"><span data-chair-photo-name></span></div>
                 <p class="form-note" data-store-note aria-live="polite">The chairperson account will manage this store's committee and traders.</p>
                 <div class="wizard-actions">
                   <button class="btn btn-quiet wizard-back" type="button" data-store-back>Back</button>
@@ -134,12 +138,22 @@
         </div>
       </div>
       <div class="view chair-dashboard-view" data-view="chair-dashboard">
-        <div class="dashboard-heading">
-          <div><div class="step-label">CHAIRPERSON WORKSPACE</div><h2 class="dashboard-store-name" data-dashboard-store>Your store</h2><p class="dashboard-location" data-dashboard-location></p></div>
-          <span class="chair-avatar" data-chair-initials>CH</span>
-        </div>
+        <header class="dashboard-store-cover">
+          <div class="dashboard-cover-shade"></div>
+          <div class="dashboard-cover-content">
+            <div class="step-label">YOUR STORE · CHAIRPERSON WORKSPACE</div>
+            <h2 class="dashboard-store-name" data-dashboard-store>Your store</h2>
+            <p class="dashboard-location" data-dashboard-location></p>
+            <p class="dashboard-cover-message">Bringing traders together. Reaching more customers. Growing stronger through one connected market.</p>
+            <div class="dashboard-cover-points"><span>ONE TEAM</span><span>MORE VISIBILITY</span><span>SHARED GROWTH</span></div>
+          </div>
+        </header>
         <div class="dashboard-welcome"><span class="live-dot"></span><span>STORE DASHBOARD PREVIEW</span></div>
-        <p class="dashboard-chair">Chairperson: <strong data-dashboard-chair></strong></p>
+        <section class="dashboard-chair-card">
+          <div class="dashboard-chair-copy"><span>STORE LEADERSHIP</span><strong data-dashboard-chair></strong><small>Chairperson</small></div>
+          <img class="dashboard-chair-photo" data-dashboard-chair-photo alt="Chairperson profile photo" hidden>
+          <span class="chair-avatar" data-chair-initials>CH</span>
+        </section>
         <div class="dashboard-stats">
           <div><strong data-committee-count>0</strong><span>Committee</span></div>
           <div><strong data-trader-count>0</strong><span>Traders</span></div>

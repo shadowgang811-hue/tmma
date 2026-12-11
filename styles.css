@@ -239,3 +239,46 @@ body.chair-dashboard-body>.site-footer{display:none}
  .chair-dashboard-mode .instruction-form button{justify-self:stretch}
  .chair-dashboard-mode .dashboard-section{padding:17px 0}
 }
+
+
+/* Store and chairperson photo upload controls */
+.upload-control{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 13px;border:1px dashed #9aa891;border-radius:9px;background:#f4f6ef;color:var(--forest);cursor:pointer}
+.upload-control:hover{border-color:#526b4c;background:#edf2e6}
+.upload-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#e2ead8;color:#496344;font-size:22px;font-weight:600}
+.upload-control>span:nth-child(2){display:grid;gap:4px}
+.upload-control strong{font:800 11px Manrope,sans-serif}
+.upload-control small{font-size:9px;color:#818a7e}
+.upload-control input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upload-preview{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;background:#edf1e8;color:#63705f;font-size:9px;overflow:hidden}
+.upload-preview[hidden]{display:none}
+.upload-preview img{width:62px;height:44px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.upload-preview-person img{width:44px;height:52px;object-fit:cover;border-radius:8px}
+.dashboard-store-cover{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(280px,38vw,440px);width:100%;margin:0 0 26px;padding:clamp(26px,5vw,62px);overflow:hidden;border-radius:0 0 22px 22px;background-image:linear-gradient(90deg,rgba(8,20,14,.82),rgba(8,20,14,.42)),url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2200&q=88");background-position:center;background-size:cover;color:#fff}
+.dashboard-cover-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,15,10,.64),transparent 80%)}
+.dashboard-cover-content{width:min(100%,1000px);position:relative}
+.dashboard-cover-content .step-label{color:#e5edcf;margin-bottom:14px}
+.dashboard-cover-content h2{color:#fff;font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-2px;margin:0 0 8px;overflow-wrap:anywhere}
+.dashboard-cover-content .dashboard-location{color:#ffffffdf;font-size:13px}
+.dashboard-cover-message{max-width:640px;margin:18px 0;color:#ffffffed;font-size:clamp(12px,1.4vw,16px);line-height:1.65}
+.dashboard-cover-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.dashboard-cover-points span{padding:8px 11px;border:1px solid #ffffff66;border-radius:30px;background:#ffffff16;color:#fff;font-size:8px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
+.dashboard-chair-card{display:flex;align-items:center;gap:16px;width:100%;max-width:620px;margin:0 0 24px;padding:17px 19px;border:1px solid #e0e5da;border-radius:14px;background:#fff;box-shadow:0 8px 28px #1b2b2110}
+.dashboard-chair-copy{display:grid;gap:5px;flex:1;min-width:0}
+.dashboard-chair-copy>span{font-size:8px;font-weight:800;letter-spacing:1.2px;color:#8b9587}
+.dashboard-chair-copy>strong{font:800 17px Manrope,sans-serif;color:var(--forest);overflow-wrap:anywhere}
+.dashboard-chair-copy>small{font-size:10px;color:#828b80}
+.dashboard-chair-photo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:14px;border:3px solid #e9eee2;box-shadow:0 4px 14px #17251f1c}
+.dashboard-chair-photo[hidden],.chair-avatar[hidden]{display:none}
+.chair-dashboard-mode .dashboard-store-cover{width:calc(100% + clamp(48px,10vw,128px));margin-left:calc(-1 * clamp(24px,5vw,64px));min-height:clamp(300px,38vw,460px);border-radius:0 0 24px 24px}
+.chair-dashboard-mode .dashboard-chair-card{margin-top:0}
+@media(max-width:700px){
+ .chair-dashboard-mode .dashboard-store-cover{width:calc(100% + 36px);margin-left:-18px;min-height:340px;padding:30px 20px 34px;border-radius:0 0 18px 18px}
+ .dashboard-cover-content h2{font-size:clamp(34px,10vw,48px)}
+ .dashboard-cover-message{font-size:12px;margin:14px 0}
+ .dashboard-cover-points{gap:6px}
+ .dashboard-cover-points span{font-size:7px;padding:7px 9px}
+ .dashboard-chair-card{padding:13px;gap:12px}
+ .dashboard-chair-photo{width:66px;height:66px;flex-basis:66px}
+ .dashboard-chair-copy>strong{font-size:15px}
+}
+@media(max-width:360px){.dashboard-store-cover{min-height:320px}.dashboard-cover-points span{letter-spacing:.5px}}
