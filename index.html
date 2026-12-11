@@ -128,6 +128,16 @@
           <button type="button" class="dashboard-action" data-dashboard-action="committee"><span>＋</span><strong>Add committee</strong></button>
           <button type="button" class="dashboard-action" data-dashboard-action="trader"><span>＋</span><strong>Onboard trader</strong></button>
         </div>
+        <div class="onboard-panel" data-onboard-panel hidden>
+          <form data-onboard-form>
+            <strong data-onboard-title>Add a member</strong>
+            <label for="member-name">Full name</label>
+            <input id="member-name" name="memberName" placeholder="Member's full name" required maxlength="80">
+            <label for="member-phone">Phone number</label>
+            <input id="member-phone" name="memberPhone" type="tel" placeholder="+256 7XX XXX XXX" required maxlength="20">
+            <div class="onboard-buttons"><button type="submit">Add to preview</button><button type="button" data-onboard-cancel>Cancel</button></div>
+          </form>
+        </div>
         <section class="dashboard-section">
           <div class="dashboard-section-head"><h3>Committee instructions</h3><span>CHAIRPERSON → COMMITTEE</span></div>
           <form class="instruction-form" data-instruction-form><textarea name="instruction" rows="2" maxlength="400" placeholder="Write an instruction for your committee..." required></textarea><button type="submit">Send instruction →</button></form>
@@ -135,7 +145,8 @@
         </section>
         <section class="dashboard-section">
           <div class="dashboard-section-head"><h3>Trader presence</h3><span>LIVE MONITORING</span></div>
-          <div class="presence-empty"><span class="presence-icon">◷</span><strong>No traders onboarded yet</strong><p>Once traders join this store, their attendance and presence will appear here.</p></div>
+          <div class="presence-empty" data-presence-empty><span class="presence-icon">◷</span><strong>No traders onboarded yet</strong><p>Once traders join this store, their attendance and presence will appear here.</p></div>
+          <div class="member-list" data-member-list></div>
         </section>
         <div class="dashboard-preview-note">Preview only — account creation, messaging and live presence tracking will be connected to the secure backend in a later stage.</div>
         <button class="back-action dashboard-back" type="button" data-show="create">← Return to account types</button>
