@@ -148,7 +148,6 @@ if (storeForm) {
       chairPhoto.hidden = true;
       chairInitials.hidden = false;
     }
-    document.querySelector("[data-committee-count]").textContent = "0";
     document.querySelector("[data-trader-count]").textContent = "0";
     showView("chair-dashboard");
   });
@@ -182,18 +181,19 @@ function setMemberPhoto(fileInput) {
 
 document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
   button.addEventListener("click", () => {
-    onboardingRole = button.dataset.dashboardAction;
-    if (onboardingRole === "committee") return;
-    const isCommittee = false;
-    document.querySelector("[data-onboard-title]").textContent = isCommittee ? "Add committee member" : "Onboard trader";
-    committeeFields.hidden = !isCommittee;
-    memberPhotoField.hidden = !isCommittee;
-    memberPositionInput.required = isCommittee;
+    onboardingRole = "trader";
+    document.querySelector("[data-onboard-title]").textContent = "Onboard trader";
+    committeeFields.hidden = true;
+    memberPhotoField.hidden = true;
+    memberPositionInput.required = false;
     memberPhotoData = "";
     memberPhotoPreview.hidden = true;
     document.querySelector("[data-onboard-panel]").hidden = false;
-    (isCommittee ? memberPositionInput : document.querySelector("#member-name")).focus();
+    document.querySelector("#member-name").focus();
   });
+});
+document.querySelector("[data-dashboard-activity]")?.addEventListener("click", () => {
+  document.querySelector("[data-dashboard-activity-section]")?.scrollIntoView({behavior:"smooth",block:"start"});
 });
 const onboardingForm = document.querySelector("[data-onboard-form]");
 if (onboardingForm) {
@@ -217,7 +217,6 @@ if (onboardingForm) {
         photo: memberPhotoData,
         messages: []
       });
-      document.querySelector("[data-committee-count]").textContent = String(committeeMembers.length);
       onboardingForm.reset();
       memberPhotoData = "";
       memberPhotoPreview.hidden = true;
