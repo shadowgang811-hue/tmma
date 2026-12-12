@@ -98,7 +98,10 @@ function setStoreWizardStep(step) {
     const active = Number(section.dataset.wizardStep) === step;
     section.hidden = !active;
     section.classList.toggle("is-current", active);
-    section.querySelectorAll("input").forEach((input) => { input.required = active; });
+    section.querySelectorAll("input, select, textarea").forEach((field) => {
+      // Photos are optional uploads; only the visible step's actual details are required.
+      field.required = active && !(field instanceof HTMLInputElement && field.type === "file");
+    });
   });
   const progress = document.querySelector("[data-wizard-progress]");
   if (progress) progress.textContent = step === 1 ? "01" : "02";
