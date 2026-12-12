@@ -208,6 +208,25 @@ if (onboardingForm) {
         : "Please enter the trader's full name and phone number.";
       return;
     }
+    if (onboardingRole === "committee") {
+      committeeMembers.push({
+        id: "committee-" + Date.now() + "-" + committeeMembers.length,
+        position,
+        name,
+        phone,
+        photo: memberPhotoData,
+        messages: []
+      });
+      document.querySelector("[data-committee-count]").textContent = String(committeeMembers.length);
+      onboardingForm.reset();
+      memberPhotoData = "";
+      memberPhotoPreview.hidden = true;
+      document.querySelector("[data-onboard-panel]").hidden = true;
+      document.querySelector(".dashboard-preview-note").textContent = "Committee member added to the committee preview. No account invitation has been sent.";
+      renderCommitteeMembers();
+      showView("committee-page");
+      return;
+    }
     const card = document.createElement("div");
     card.className = "member-row";
     const identity = document.createElement("div");
