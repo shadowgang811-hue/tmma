@@ -163,14 +163,19 @@
             <span class="photo-edit-hint" aria-hidden="true">✎</span>
           </button>
         </section>
-        <div class="dashboard-stats">
-          <div><strong data-committee-count>0</strong><span>Committee</span></div>
-          <div><strong data-trader-count>0</strong><span>Traders</span></div>
-          <div><strong>—</strong><span>Activity</span></div>
-        </div>
-        <div class="dashboard-actions">
-          <button type="button" class="dashboard-action" data-open-committee><span>♧</span><strong>Committee</strong></button>
-          <button type="button" class="dashboard-action" data-dashboard-action="trader"><span>＋</span><strong>Onboard trader</strong></button>
+        <div class="dashboard-actions dashboard-main-actions">
+          <button type="button" class="dashboard-action" data-open-committee>
+            <span class="dashboard-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 20c.4-3.5 2.2-5.3 5.5-5.3s5.1 1.8 5.5 5.3M15 14.5c2.9-.2 4.7 1.5 5.2 4.5"/></svg></span>
+            <strong>Committee</strong><small>View members &amp; visibility</small>
+          </button>
+          <button type="button" class="dashboard-action" data-dashboard-action="trader">
+            <span class="dashboard-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.5-5h-13zM5.5 10v10h13V10M9 20v-6h6v6"/></svg></span>
+            <strong>Traders</strong><small>Register and manage traders</small>
+          </button>
+          <button type="button" class="dashboard-action" data-dashboard-activity>
+            <span class="dashboard-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l2.2-6 4.1 12 2.3-6H21"/></svg></span>
+            <strong>Activity</strong><small>View store updates</small>
+          </button>
         </div>
         <div class="onboard-panel" data-onboard-panel hidden>
           <form data-onboard-form>
@@ -194,8 +199,8 @@
             <div class="onboard-buttons"><button type="submit">Add to preview</button><button type="button" data-onboard-cancel>Cancel</button></div>
           </form>
         </div>
-        <section class="dashboard-section">
-          <div class="dashboard-section-head"><h3>Committee instructions</h3><span>CHAIRPERSON → COMMITTEE</span></div>
+        <section class="dashboard-section" data-dashboard-activity-section>
+          <div class="dashboard-section-head"><h3>Recent activity &amp; instructions</h3><span>CHAIRPERSON → COMMITTEE</span></div>
           <form class="instruction-form" data-instruction-form><textarea name="instruction" rows="2" maxlength="400" placeholder="Write an instruction for your committee..." required></textarea><button type="submit">Send instruction →</button></form>
           <p class="dashboard-empty" data-instruction-feed>No instructions sent yet.</p>
         </section>
