@@ -580,3 +580,38 @@ body.chair-dashboard-body>.site-footer{display:none}
  .committee-chat-head{gap:8px;padding:11px}
  .committee-message-actions{flex-wrap:wrap}
 }
+
+
+/* Three matching dashboard destinations: committee, traders and activity */
+.chair-dashboard-mode .dashboard-main-actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:860px;
+  gap:14px;margin:6px 0 26px;
+}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action{
+  display:flex;min-height:132px;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:9px;padding:18px;text-align:left;border-radius:14px;
+}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action-icon{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action-icon svg{
+  width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action strong{font:800 13px Manrope,sans-serif}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action small{color:#788575;font:500 10px "DM Sans",sans-serif;line-height:1.4}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action:nth-child(3){
+  border-color:#f0e2c6;background:linear-gradient(135deg,#fbf3e5,#fff);color:#94702f;
+}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action:nth-child(3) .dashboard-action-icon{background:#f4e8ce;color:#a8792f}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action:nth-child(3):hover{border-color:#d9bd83}
+.chair-dashboard-mode .dashboard-main-actions .dashboard-action:nth-child(3) small{color:#8e8067}
+@media(max-width:700px){
+ .chair-dashboard-mode .dashboard-main-actions{grid-template-columns:1fr;gap:9px}
+ .chair-dashboard-mode .dashboard-main-actions .dashboard-action{
+  min-height:84px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;
+  align-items:center;column-gap:13px;row-gap:3px;padding:13px;
+ }
+ .chair-dashboard-mode .dashboard-main-actions .dashboard-action-icon{grid-row:1/3}
+ .chair-dashboard-mode .dashboard-main-actions .dashboard-action strong,
+ .chair-dashboard-mode .dashboard-main-actions .dashboard-action small{grid-column:2}
+}
