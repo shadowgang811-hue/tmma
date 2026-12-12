@@ -3,7 +3,7 @@ const views = [...document.querySelectorAll("[data-view]")];
 function showView(name) {
   views.forEach((view) => view.classList.toggle("is-active", view.dataset.view === name));
   const storeSetupActive = name === "store-create";
-  const chairDashboardActive = name === "chair-dashboard";
+  const chairDashboardActive = name === "chair-dashboard" || name === "committee-page";
   document.body.classList.toggle("store-setup-body", storeSetupActive);
   document.querySelector(".app-shell")?.classList.toggle("store-setup-mode", storeSetupActive);
   document.body.classList.toggle("chair-dashboard-body", chairDashboardActive);
@@ -149,13 +149,13 @@ if (storeForm) {
       chairInitials.hidden = false;
     }
     document.querySelector("[data-committee-count]").textContent = "0";
-    document.querySelector("[data-committee-action-count]").textContent = "0";
     document.querySelector("[data-trader-count]").textContent = "0";
     showView("chair-dashboard");
   });
 }
 
 let onboardingRole = "trader";
+const committeeMembers = [];
 let memberPhotoData = "";
 const committeeFields = document.querySelector("[data-committee-fields]");
 const memberPhotoField = document.querySelector("[data-member-photo-field]");
@@ -183,7 +183,8 @@ function setMemberPhoto(fileInput) {
 document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
   button.addEventListener("click", () => {
     onboardingRole = button.dataset.dashboardAction;
-    const isCommittee = onboardingRole === "committee";
+    if (onboardingRole === "committee") return;
+    const isCommittee = false;
     document.querySelector("[data-onboard-title]").textContent = isCommittee ? "Add committee member" : "Onboard trader";
     committeeFields.hidden = !isCommittee;
     memberPhotoField.hidden = !isCommittee;
@@ -227,24 +228,15 @@ if (onboardingForm) {
     status.textContent = onboardingRole === "trader" ? "Awaiting check-in" : "Added";
     card.append(identity, status);
     document.querySelector("[data-member-list]").append(card);
-    if (onboardingRole === "committee") {
-      const count = document.querySelector("[data-committee-count]");
-      const nextCount = Number(count.textContent) + 1;
-      count.textContent = String(nextCount);
-      document.querySelector("[data-committee-action-count]").textContent = String(nextCount);
-    } else {
-      const count = document.querySelector("[data-trader-count]");
-      count.textContent = String(Number(count.textContent) + 1);
-      const empty = document.querySelector("[data-presence-empty]");
-      if (empty) empty.hidden = true;
-    }
+    const count = document.querySelector("[data-trader-count]");
+    count.textContent = String(Number(count.textContent) + 1);
+    const empty = document.querySelector("[data-presence-empty]");
+    if (empty) empty.hidden = true;
     onboardingForm.reset();
     memberPhotoData = "";
     memberPhotoPreview.hidden = true;
     document.querySelector("[data-onboard-panel]").hidden = true;
-    document.querySelector(".dashboard-preview-note").textContent = onboardingRole === "committee"
-      ? "Committee member added to this temporary preview. No account invitation has been sent."
-      : "Trader added to this temporary preview only. No account invitation has been sent.";
+    document.querySelector(".dashboard-preview-note").textContent = "Trader added to this temporary preview only. No account invitation has been sent.";
   });
 }
 const cancelOnboarding = document.querySelector("[data-onboard-cancel]");
@@ -253,6 +245,155 @@ if (cancelOnboarding) cancelOnboarding.addEventListener("click", () => {
   onboardingForm.reset();
   memberPhotoData = "";
   memberPhotoPreview.hidden = true;
+});
+
+
+function renderCommitteeMembers() {
+  const list = document.querySelector("[data-committee-page-list]");
+  const empty = document.querySelector("[data-committee-empty]");
+  if (!list) return;
+  list.querySelectorAll(".committee-member-card").forEach((node) => node.remove());
+  if (empty) empty.hidden = committeeMembers.length > 0;
+  committeeMembers.forEach((member) => {
+    const card = document.createElement("article");
+    card.className = "committee-member-card";
+    const avatar = document.createElement("img");
+    avatar.className = "committee-member-avatar";
+    avatar.src = member.photo;
+    avatar.alt = member.name;
+    const details = document.createElement("div");
+    details.className = "committee-member-details";
+    const name = document.createElement("strong");
+    name.textContent = member.name;
+    const position = document.createElement("span");
+    position.textContent = member.position;
+    const phone = document.createElement("small");
+    phone.textContent = member.phone;
+    details.append(name, position, phone);
+    const status = document.createElement("span");
+    status.className = "presence-pill is-offline";
+    status.textContent = "Offline";
+    const message = document.createElement("button");
+    message.type = "button";
+    message.className = "member-message-open";
+    message.textContent = "Message";
+    message.addEventListener("click", () => openCommitteeChat(member.id));
+    card.append(avatar, details, status, message);
+    list.append(card);
+  });
+}
+function openCommitteeChat(memberId) {
+  const member = committeeMembers.find((item) => item.id === memberId);
+  if (!member) return;
+  activeCommitteeMember = member;
+  document.querySelector("[data-committee-chat]").hidden = false;
+  document.querySelector("[data-chat-name]").textContent = member.name;
+  document.querySelector("[data-chat-position]").textContent = member.position + " · " + member.phone;
+  const avatar = document.querySelector("[data-chat-avatar]");
+  avatar.src = member.photo;
+  avatar.hidden = false;
+  document.querySelector("[data-chat-initials]").hidden = true;
+  document.querySelector("[data-chat-status]").textContent = "Offline";
+  renderCommitteeMessages();
+}
+let activeCommitteeMember = null;
+function renderCommitteeMessages() {
+  const feed = document.querySelector("[data-message-list]");
+  if (!feed || !activeCommitteeMember) return;
+  feed.replaceChildren();
+  if (!activeCommitteeMember.messages.length) {
+    const empty = document.createElement("p");
+    empty.className = "committee-chat-empty";
+    empty.textContent = "No messages yet. Start a conversation with " + activeCommitteeMember.name + ".";
+    feed.append(empty);
+    return;
+  }
+  activeCommitteeMember.messages.forEach((message) => {
+    const bubble = document.createElement("div");
+    bubble.className = "committee-message-bubble";
+    if (message.type === "voice") {
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.src = message.url;
+      bubble.append(audio);
+      const label = document.createElement("small");
+      label.textContent = "Voice note · Chairperson preview";
+      bubble.append(label);
+    } else {
+      bubble.textContent = message.text;
+    }
+    feed.append(bubble);
+  });
+  feed.scrollTop = feed.scrollHeight;
+}
+document.querySelector("[data-open-committee]")?.addEventListener("click", () => {
+  renderCommitteeMembers();
+  document.querySelector("[data-committee-chat]").hidden = true;
+  showView("committee-page");
+});
+document.querySelector("[data-committee-add]")?.addEventListener("click", () => {
+  showView("chair-dashboard");
+  onboardingRole = "committee";
+  document.querySelector("[data-onboard-title]").textContent = "Add committee member";
+  committeeFields.hidden = false;
+  memberPhotoField.hidden = false;
+  memberPositionInput.required = true;
+  memberPhotoData = "";
+  memberPhotoPreview.hidden = true;
+  document.querySelector("[data-onboard-panel]").hidden = false;
+  memberPositionInput.focus();
+});
+document.querySelector("[data-chat-back]")?.addEventListener("click", () => {
+  document.querySelector("[data-committee-chat]").hidden = true;
+});
+document.querySelector("[data-message-form]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const field = event.currentTarget.elements.message;
+  const value = field.value.trim();
+  if (!value || !activeCommitteeMember) return;
+  activeCommitteeMember.messages.push({type:"text",text:value});
+  field.value = "";
+  renderCommitteeMessages();
+});
+let voiceRecorder = null;
+let voiceChunks = [];
+let voiceStream = null;
+document.querySelector("[data-voice-record]")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const note = document.querySelector("[data-voice-note]");
+  if (!activeCommitteeMember) {
+    note.textContent = "Open a committee member conversation before recording.";
+    return;
+  }
+  if (voiceRecorder?.state === "recording") {
+    voiceRecorder.stop();
+    button.textContent = "● Record voice";
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+    note.textContent = "Voice recording is not supported by this browser.";
+    return;
+  }
+  try {
+    voiceStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    voiceChunks = [];
+    voiceRecorder = new MediaRecorder(voiceStream);
+    voiceRecorder.ondataavailable = (part) => { if (part.data.size) voiceChunks.push(part.data); };
+    voiceRecorder.onstop = () => {
+      const blob = new Blob(voiceChunks, {type:voiceRecorder.mimeType || "audio/webm"});
+      const url = URL.createObjectURL(blob);
+      activeCommitteeMember.messages.push({type:"voice",url});
+      renderCommitteeMessages();
+      voiceStream?.getTracks().forEach((track) => track.stop());
+      voiceStream = null;
+      note.textContent = "Voice note added to this local conversation preview. It has not been delivered.";
+    };
+    voiceRecorder.start();
+    button.textContent = "■ Stop recording";
+    note.textContent = "Recording… tap Stop recording when you are finished.";
+  } catch (error) {
+    note.textContent = "Microphone permission is needed to record a voice note.";
+  }
 });
 
 const chairPhotoTrigger = document.querySelector("[data-chair-photo-trigger]");
